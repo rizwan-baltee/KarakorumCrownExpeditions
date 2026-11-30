@@ -20,6 +20,8 @@ use App\Http\Controllers\SitemapController;
 // Frontend Routes
 Route::get('/', [HomeController::class, 'index'])->name('home');
 
+Route::get('/storage/{path}', fn ($path) => response()->file(storage_path('app/public/' . $path)))->where('path', '.*');
+
 Route::get('/about-us', function () {
     return view('about');
 })->name('about');
