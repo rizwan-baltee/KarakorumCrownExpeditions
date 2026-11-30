@@ -21,14 +21,9 @@ use App\Http\Controllers\SitemapController;
 Route::get('/', [HomeController::class, 'index'])->name('home');
 
 Route::get('/storage/{path}', function ($path) {
-    $basePath = realpath(storage_path('app/public'));
-    $filePath = realpath($basePath . DIRECTORY_SEPARATOR . $path);
-
-    if (!$filePath || !str_starts_with($filePath, $basePath . DIRECTORY_SEPARATOR) || !is_file($filePath)) {
-        abort(404);
-    }
-
-    return response()->file($filePath);
+    $file = storage_path('app/public/' . $path);
+    abort_unless(is_file($file), 404);
+    return response()->file($file);
 })->where('path', '.*');
 
 Route::get('/about-us', function () {
