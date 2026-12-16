@@ -1,6 +1,9 @@
 @extends('layouts.app')
 
 @section('title', 'Book Your Karakoram Adventure - Karakorum Crown Expeditions')
+@if(count(request()->query()) > 0)
+    @section('meta_robots', 'noindex, follow')
+@endif
 
 @push('styles')
     .step-active {
