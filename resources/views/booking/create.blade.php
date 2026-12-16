@@ -1,6 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Book Your Karakoram Adventure - Karakorum Crown Expeditions')
+@section('meta_description', 'Send a trip booking request to Karakorum Crown Expeditions. Choose a trek, preferred dates, traveler details, and package options.')
 @if(count(request()->query()) > 0)
     @section('meta_robots', 'noindex, follow')
 @endif

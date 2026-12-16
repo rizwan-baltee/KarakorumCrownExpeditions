@@ -1,6 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Pakistan Visa & Travel Guide - Karakorum Crown Expeditions')
+@section('meta_description', 'Review Pakistan visa and Gilgit-Baltistan permit guidance for international visitors, including official application steps and travel preparation.')
 
 @section('content')
 <!-- Hero Section -->

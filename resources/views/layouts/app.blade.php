@@ -5,13 +5,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     @include('partials.seo')
     
+    @unless(($privateBookingPage ?? false) || request()->routeIs('booking.*'))
     <!-- Google AdSense -->
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1222912317094699"
          crossorigin="anonymous"></script>
+    @endunless
     
     <!-- Vite CSS & JS -->
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     
+    @unless(($privateBookingPage ?? false) || request()->routeIs('booking.*'))
     <!-- Fonts: Playfair Display (luxury headings) + Inter (clean body) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -23,6 +26,7 @@
     <!-- Owl Carousel CSS -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.theme.default.min.css">
+    @endunless
     
     <style>
         /* ============================================
@@ -396,12 +400,14 @@
 
     @include('partials.footer')
 
+    @unless(($privateBookingPage ?? false) || request()->routeIs('booking.*'))
     <!-- jQuery -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
     <!-- Owl Carousel JS -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js"></script>
     <!-- Lenis Smooth Scroll -->
     <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
+    @endunless
 
     <script>
         // Initialize Lenis Silky Smooth Momentum Scroll
@@ -516,6 +522,7 @@
 
     </script>
     
+    @unless(($privateBookingPage ?? false) || request()->routeIs('booking.*'))
     <!-- Hidden Google Translate Element -->
     <div id="google_translate_element" style="position: absolute; left: -9999px; top: -9999px; width: 0; height: 0; overflow: hidden; opacity: 0;"></div>
     <script type="text/javascript">
@@ -580,6 +587,7 @@
         }
     </script>
     <script type="text/javascript" src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+    @endunless
 
     @stack('scripts')
 </body>

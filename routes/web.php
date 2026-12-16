@@ -21,14 +21,9 @@ use App\Http\Controllers\SitemapController;
 Route::get('/', [HomeController::class, 'index'])->name('home');
 
 Route::get('/storage/{path}', function ($path) {
-    $basePath = realpath(storage_path('app/public'));
-    $filePath = realpath($basePath . DIRECTORY_SEPARATOR . $path);
-
-    if (!$filePath || !str_starts_with($filePath, $basePath . DIRECTORY_SEPARATOR) || !is_file($filePath)) {
-        abort(404);
-    }
-
-    return response()->file($filePath);
+    $file = storage_path('app/public/' . $path);
+    abort_unless(is_file($file), 404);
+    return response()->file($file);
 })->where('path', '.*');
 
 Route::get('/about-us', function () {
@@ -58,14 +53,14 @@ Route::get('/type/{slug}', [TypePageController::class, 'index'])->name('type.ind
 
 // Booking & Inquiry Routes
 Route::get('/book', [BookingController::class, 'create'])->name('booking.create');
-Route::post('/book', [BookingController::class, 'store'])->name('booking.store');
+Route::post('/book', [BookingController::class, 'store'])->middleware('throttle:5,1')->name('booking.store');
 Route::get('/booking/track', [BookingController::class, 'track'])->name('booking.track');
-Route::post('/booking/track', [BookingController::class, 'lookup'])->name('booking.lookup');
-Route::get('/booking/thankyou/{id}', [BookingController::class, 'thankyou'])->name('booking.thankyou');
-Route::get('/booking/{id}/download', [BookingController::class, 'download'])->name('booking.download');
+Route::post('/booking/track', [BookingController::class, 'lookup'])->middleware('throttle:10,1')->name('booking.lookup');
+Route::get('/booking/thankyou/{id}', [BookingController::class, 'thankyou'])->middleware('signed')->name('booking.thankyou');
+Route::get('/booking/{id}/download', [BookingController::class, 'download'])->middleware('signed')->name('booking.download');
 
 // Chatbot Route
-Route::post('/chatbot/ask', [ChatbotController::class, 'chat'])->name('chatbot.ask');
+Route::post('/chatbot/ask', [ChatbotController::class, 'chat'])->middleware('throttle:10,1')->name('chatbot.ask');
 
 // Blog Routes
 Route::get('/blog', [BlogController::class, 'index'])->name('blog.index');
