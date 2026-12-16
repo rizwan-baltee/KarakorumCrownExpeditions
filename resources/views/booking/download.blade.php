@@ -4,25 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Booking Confirmation - {{ $booking->reference_code }}</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        display: ['Playfair Display', 'serif'],
-                        body: ['Inter', 'sans-serif'],
-                    },
-                    colors: {
-                        brand: { 50:'#f0f7ff', 100:'#e0effe', 200:'#bae0fd', 300:'#7cc8fb', 400:'#36adf6', 500:'#0c93e7', 600:'#0074c5', 700:'#015ca0', 800:'#064f84', 900:'#0b426e', 950:'#072a49' },
-                        navy: { 50:'#f0f3f9', 100:'#e4e9f2', 200:'#c9d5e6', 300:'#a3b8d3', 400:'#7694ba', 500:'#5677a1', 600:'#435e86', 700:'#374d6d', 800:'#2f425b', 900:'#1e2d42', 950:'#131c2c' },
-                    }
-                }
-            }
-        }
-    </script>
+    <meta name="robots" content="noindex, nofollow, noarchive">
+    <meta name="referrer" content="no-referrer">
+    @vite(['resources/css/app.css'])
     <style>
         @media print {
             .no-print { display: none !important; }
@@ -41,7 +25,7 @@
                     <span class="font-display font-semibold text-navy-900">Karakorum Crown Expeditions</span>
                 </div>
                 <button onclick="window.print()" class="bg-brand-600 hover:bg-brand-700 text-white px-5 py-2.5 rounded-lg font-semibold text-sm transition-colors inline-flex items-center gap-2">
-                    <i class="fas fa-download"></i> Download / Print
+                        <span aria-hidden="true">↓</span> Download / Print
                 </button>
             </div>
         </div>
@@ -57,7 +41,7 @@
                     </div>
                     <div class="relative">
                         <div class="w-16 h-16 bg-green-500/20 rounded-full flex items-center justify-center mx-auto mb-4 border border-green-400/30">
-                            <i class="fas fa-check-circle text-3xl text-green-400"></i>
+                            <span class="text-3xl text-green-400" aria-hidden="true">✓</span>
                         </div>
                         <h1 class="font-display text-2xl md:text-3xl font-semibold mb-2">Booking Confirmation</h1>
                         <p class="text-white/60 text-sm">{{ $booking->isInquiry() ? 'Inquiry Received Successfully' : 'Your booking request has been submitted' }}</p>
@@ -76,7 +60,7 @@
                     {{-- Customer Info --}}
                     <div class="mb-6">
                         <h3 class="text-xs uppercase tracking-widest text-gray-400 font-semibold mb-4 flex items-center gap-2">
-                            <i class="fas fa-user"></i> Guest Information
+                            <span aria-hidden="true">●</span> Guest Information
                         </h3>
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                             <div class="bg-gray-50 rounded-xl p-4">
@@ -103,7 +87,7 @@
                     {{-- Trek Details --}}
                     <div class="mb-6">
                         <h3 class="text-xs uppercase tracking-widest text-gray-400 font-semibold mb-4 flex items-center gap-2">
-                            <i class="fas fa-mountain"></i> {{ $booking->isInquiry() ? 'Inquiry Details' : 'Booking Details' }}
+                            <span aria-hidden="true">▲</span> {{ $booking->isInquiry() ? 'Inquiry Details' : 'Booking Details' }}
                         </h3>
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                             @if($booking->trendingTrek)
@@ -149,7 +133,7 @@
                     <hr class="border-gray-100 my-6">
                     <div class="mb-6">
                         <h3 class="text-xs uppercase tracking-widest text-gray-400 font-semibold mb-3 flex items-center gap-2">
-                            <i class="fas fa-clipboard-list"></i> Special Requirements
+                            <span aria-hidden="true">☷</span> Special Requirements
                         </h3>
                         <div class="bg-gray-50 rounded-xl p-4">
                             <p class="text-gray-700 text-sm leading-relaxed">{{ $booking->special_requirements }}</p>
@@ -160,7 +144,7 @@
                     @if($booking->notes)
                     <div class="mb-6">
                         <h3 class="text-xs uppercase tracking-widest text-gray-400 font-semibold mb-3 flex items-center gap-2">
-                            <i class="fas fa-sticky-note"></i> Additional Notes
+                            <span aria-hidden="true">✎</span> Additional Notes
                         </h3>
                         <div class="bg-gray-50 rounded-xl p-4">
                             <p class="text-gray-700 text-sm leading-relaxed">{{ $booking->notes }}</p>
@@ -173,7 +157,7 @@
                     {{-- What Happens Next --}}
                     <div class="mb-6">
                         <h3 class="text-xs uppercase tracking-widest text-gray-400 font-semibold mb-4 flex items-center gap-2">
-                            <i class="fas fa-info-circle"></i> What Happens Next?
+                            <span aria-hidden="true">ⓘ</span> What Happens Next?
                         </h3>
                         <div class="space-y-3">
                             <div class="flex items-start gap-3">
@@ -215,9 +199,9 @@
                     </div>
                     <p class="text-gray-400 text-xs mb-1">Premium trekking experiences in Gilgit-Baltistan, Pakistan</p>
                     <p class="text-gray-400 text-xs">
-                        <i class="fas fa-envelope mr-1"></i> info@discoverghanche.com
+                        <span aria-hidden="true">✉</span> karakorumcrownexpeditions@gmail.com
                         <span class="mx-2">•</span>
-                        <i class="fas fa-phone mr-1"></i> +92 313 1562859
+                        <span aria-hidden="true">☎</span> +92 342 5343629
                     </p>
                     <p class="text-gray-300 text-[10px] mt-3">Booking Reference: {{ $booking->reference_code }} • Generated on {{ now()->format('d M Y \a\t h:i A') }}</p>
                 </div>
@@ -225,6 +209,5 @@
         </div>
     </div>
 
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/js/all.min.js"></script>
 </body>
 </html>

@@ -1,6 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Booking Confirmation - Karakorum Crown Expeditions')
+@section('meta_robots', 'noindex, nofollow, noarchive')
 
 @section('content')
 <section class="relative bg-navy-950 pt-32 pb-20">
@@ -106,7 +107,7 @@
 
             {{-- Action CTAs --}}
             <div class="flex flex-col sm:flex-row gap-4 justify-center mb-8">
-                <a href="{{ route('booking.download', $booking->id) }}" target="_blank"
+                <a href="{{ $downloadUrl }}" target="_blank"
                    class="inline-flex items-center justify-center gap-2 rounded-xl bg-white/15 hover:bg-white/25 border border-white/20 text-white px-6 py-4 font-bold text-sm transition-all shadow-md">
                     <i class="fas fa-file-download text-brand-300"></i>
                     <span>Download Booking Summary</span>

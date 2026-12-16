@@ -1,7 +1,11 @@
 @php
     use Illuminate\Support\Facades\View;
     $siteName = 'Karakorum Crown Expeditions';
-    $currentUrl = url()->current();
+    $currentUrl = rtrim(config('app.url'), '/') . '/' . ltrim(request()->getPathInfo(), '/');
+    $pageNumber = filter_var(request()->query('page'), FILTER_VALIDATE_INT);
+    if ($pageNumber && $pageNumber > 1 && !($privateBookingPage ?? false)) {
+        $currentUrl .= '?page=' . $pageNumber;
+    }
     
     // Set values from variables or view sections
     $pageTitle = View::hasSection('title') ? trim(View::getSection('title')) : ($title ?? null);
@@ -23,7 +27,9 @@
 <title>{{ $seoTitle }}</title>
 <meta name="description" content="{{ $seoDescription }}">
 <meta name="author" content="{{ $seoAuthor }}">
+@unless($privateBookingPage ?? false)
 <link rel="canonical" href="{{ $currentUrl }}">
+@endunless
 @if(View::hasSection('meta_robots'))
 <meta name="robots" content="@yield('meta_robots')">
 @elseif(isset($metaRobots))

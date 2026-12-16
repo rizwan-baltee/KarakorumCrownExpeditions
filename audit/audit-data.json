@@ -1,0 +1,227 @@
+{
+  "meta": {
+    "domain": "karakorumcrownexpeditions.com",
+    "url": "https://karakorumcrownexpeditions.com/",
+    "audit_date": "2026-12-16",
+    "audit_mode": "repository source review; no live crawl",
+    "pages_crawled": null,
+    "html_pages": null,
+    "sitemap_urls": null,
+    "data_sources": [
+      "tracked Laravel routes/controllers/models/migrations/Blade templates",
+      "public/robots.txt",
+      "sitemap source",
+      "static asset size inventory",
+      "claude-seo page_checks.py on the checked-in local HTML snapshot",
+      "claude-seo parse_html.py on the checked-in local HTML snapshot",
+      "claude-seo validate_audit_data.py"
+    ],
+    "unavailable": [
+      "live fetch and crawl",
+      "HTTP response headers and redirects",
+      "Playwright/screenshots",
+      "Lighthouse/PageSpeed",
+      "CrUX",
+      "Google Search Console",
+      "GA4",
+      "DataForSEO",
+      "SERP/competitor data",
+      "backlink data",
+      "PHP/Composer runtime and test suite"
+    ]
+  },
+  "summary": {
+    "health_score": "N/A",
+    "business_type": "Adventure travel / trekking and expedition operator; source also includes a Salajeet product page",
+    "top_findings": [
+      "Unauthenticated sequential booking routes expose personal and trip information",
+      "robots.txt blocks all query-string URLs, including pagination URLs whose canonicals collapse to page one",
+      "Many page types use the same generic meta description",
+      "Future-dated published blog posts are accessible by direct slug"
+    ],
+    "quick_wins": [
+      "Protect booking detail/download access and disable third-party scripts on personal-data pages",
+      "Replace the blanket query-string robots rule with pagination-aware crawl/index rules",
+      "Add accurate unique descriptions to major page templates",
+      "Guard blog detail and related posts by published_at"
+    ]
+  },
+  "findings": [
+    {
+      "id": "privacy-public-booking-records",
+      "title": "Public numeric booking URLs disclose customer data",
+      "severity": "Critical",
+      "category": "Privacy / Application Security",
+      "evidence": "routes/web.php:59-60; app/Http/Controllers/BookingController.php:219-231; resources/views/booking/thankyou.blade.php:53-103; resources/views/booking/download.blade.php:77-168",
+      "description": "Unauthenticated routes load records by sequential numeric ID and render names, email, phone, country, trip dates, traveler details, amounts, and free-text fields.",
+      "recommendation": "Use high-entropy expiring signed URLs and/or server-side reference/email authorization, apply private no-store headers and noindex, and omit ad/analytics scripts on personal-data pages.",
+      "effort": "Medium",
+      "surface": "Codebase",
+      "verify_check": "Anonymous and invalid/expired-token requests fail; authorized customer flows work; responses are not shared-cached and contain no third-party ad/analytics code."
+    },
+    {
+      "id": "robots-blocks-pagination",
+      "title": "Blanket robots rule blocks paginated URLs and conflicts with canonical behavior",
+      "severity": "High",
+      "category": "Technical SEO",
+      "evidence": "public/robots.txt: Disallow: /*?*; resources/views/type-treks.blade.php:36-38; app/Http/Controllers/BlogController.php:28,65,84; resources/views/partials/seo.blade.php:4,26",
+      "description": "All query URLs are disallowed, while pagination uses a query parameter and canonical URLs omit query parameters.",
+      "recommendation": "Allow crawlable pagination and establish an explicit canonical policy for page 1 vs page 2+; constrain only duplicate search/filter/tracking URLs.",
+      "effort": "Low",
+      "surface": "Codebase",
+      "verify_check": "Live crawler fetches page 2+ and sees the intended canonical while parameter variants remain controlled."
+    },
+    {
+      "id": "duplicate-generic-meta-descriptions",
+      "title": "Many templates inherit the same generic description",
+      "severity": "High",
+      "category": "On-Page SEO",
+      "evidence": "resources/views/partials/seo.blade.php:13-14 and title-only sections in index, trek-detail, type-treks, blog/index, visa-guide, booking/create templates",
+      "description": "Major page templates do not set descriptions and therefore reuse one operator-level fallback description.",
+      "recommendation": "Add accurate unique metadata per page intent and derive trek descriptions from verified trek facts.",
+      "effort": "Low",
+      "surface": "Codebase / Content",
+      "verify_check": "Rendered representative templates have distinct descriptions that match visible content."
+    },
+    {
+      "id": "future-blog-post-leak",
+      "title": "Future-dated published posts can be viewed directly",
+      "severity": "High",
+      "category": "Content / Technical SEO",
+      "evidence": "app/Http/Controllers/BlogController.php:35-50 compared with index/category/tag filters at :14-18, :59-65, :78-84",
+      "description": "Direct post and related-post queries filter by status only and do not enforce published_at <= now().",
+      "recommendation": "Apply the publication-time guard to all public detail/related queries.",
+      "effort": "Low",
+      "surface": "Codebase",
+      "verify_check": "A future-dated post is not accessible or linked before its publication timestamp."
+    },
+    {
+      "id": "unverified-public-claims",
+      "title": "Public credentials, statistics, author roles, and product health claims need substantiation",
+      "severity": "High",
+      "category": "Content Quality / Trust",
+      "evidence": "resources/views/index.blade.php:81-99; app/Http/Controllers/HomeController.php:49-53; resources/views/about.blade.php:3-4,14-38; resources/views/blog/show.blade.php:137-145; resources/views/salajeet.blade.php:4,100-184",
+      "description": "Source contains specific licensing/verification statements, hardcoded performance metrics, a generic licensed-author claim, and product health/mineral claims. Truth was not independently verified.",
+      "recommendation": "Create a substantiation record for each material claim; remove or qualify claims that cannot be verified; use actual per-author credentials and qualified review for health-product claims.",
+      "effort": "Medium",
+      "surface": "Content / Business owner",
+      "verify_check": "Every claim is linked to current primary evidence or removed/qualified."
+    },
+    {
+      "id": "sitemap-lastmod-homepage",
+      "title": "Homepage lastmod is set to request time",
+      "severity": "Medium",
+      "category": "Sitemaps",
+      "evidence": "resources/views/sitemap.blade.php:4-8; app/Http/Controllers/SitemapController.php:12-25",
+      "description": "The sitemap reports the homepage changed at now() each time it is generated, not when its content changed.",
+      "recommendation": "Omit the homepage lastmod or use a true content-update timestamp; use only canonical indexable URLs.",
+      "effort": "Low",
+      "surface": "Codebase",
+      "verify_check": "Repeated sitemap generations without edits retain stable lastmod values and XML validates."
+    },
+    {
+      "id": "request-host-canonical-risk",
+      "title": "Canonicals and OG URL use the incoming request origin",
+      "severity": "Medium",
+      "category": "Technical SEO",
+      "evidence": "resources/views/partials/seo.blade.php:4,26,35; config/app.php:55; scratch_rendered_page.html uses localhost URLs (dev artifact)",
+      "description": "Canonical and social URLs are derived from the current request. The tracked local render shows localhost, but no production response was tested.",
+      "recommendation": "Set and enforce one canonical HTTPS origin; generate URLs from trusted production configuration and validate proxy/host settings.",
+      "effort": "Medium",
+      "surface": "Codebase / Hosting-DNS",
+      "verify_check": "All protocol/host aliases redirect to one origin and metadata plus sitemap use that same origin."
+    },
+    {
+      "id": "blog-jsonld-encoding-and-author",
+      "title": "Article JSON-LD interpolates content with HTML escaping and assigns generic credentials",
+      "severity": "Medium",
+      "category": "Structured Data",
+      "evidence": "resources/views/blog/show.blade.php:130-162, especially :135-145",
+      "description": "Database values are interpolated into JSON-LD using HTML escaping and every author is assigned the same licensed-guide job title.",
+      "recommendation": "Safely JSON-encode a structured object; omit unverified author properties; validate rendered schema.",
+      "effort": "Medium",
+      "surface": "Codebase",
+      "verify_check": "JSON parses for edge-character content and representative pages pass a schema validator."
+    },
+    {
+      "id": "static-performance-risks",
+      "title": "Global third-party assets and large local images may affect mobile performance",
+      "severity": "Medium",
+      "category": "Performance / Images",
+      "evidence": "resources/views/layouts/app.blade.php:8-25,400-404,582; public/assets/kami.jpeg (~2.1 MB), imran.jpg (~1.2 MB), karakorum-logo.png (~1.4 MB), Front-banner-k2.webp (~504 KB); resources/views/components/trip-card.blade.php:18-24",
+      "description": "Shared layout requests multiple third-party services; several local images are large and card images have no intrinsic dimensions. CWV impact is unmeasured.",
+      "recommendation": "Measure first, then scope/defer third-party code, create responsive compressed images, and provide dimensions. Remove/stream the unused 32 MB public video if applicable.",
+      "effort": "Medium",
+      "surface": "Codebase / Hosting",
+      "verify_check": "Compare mobile/desktop Lighthouse/PageSpeed results before and after changes; use field data if available."
+    },
+    {
+      "id": "empty-category-indexing",
+      "title": "Active category pages with no active inventory may be sitemap/index candidates",
+      "severity": "Low",
+      "category": "Sitemaps / Content",
+      "evidence": "app/Http/Controllers/SitemapController.php:14-15; app/Http/Controllers/TypePageController.php:15-26; resources/views/type-treks.blade.php:53-60",
+      "description": "Every active type is listed regardless of active trek count; the controller returns a successful empty-state page.",
+      "recommendation": "Exclude empty types from the sitemap or build useful category content; noindex while empty if appropriate.",
+      "effort": "Low",
+      "surface": "Codebase / Content",
+      "verify_check": "Test zero/one/multiple inventory states and confirm status, robots, canonical, and sitemap membership."
+    },
+    {
+      "id": "minimal-test-coverage",
+      "title": "Tests do not cover privacy, SEO, publication, sitemap, or schema behavior",
+      "severity": "Low",
+      "category": "Quality Assurance",
+      "evidence": "tests/Feature/ExampleTest.php:13-18; tests/Unit/ExampleTest.php:12",
+      "description": "The feature suite checks only the homepage response and the unit test is a trivial assertion.",
+      "recommendation": "Add regression tests for booking authorization, future publication, crawl metadata, pagination, sitemap membership, and JSON-LD serialization.",
+      "effort": "Medium",
+      "surface": "Codebase / CI",
+      "verify_check": "PHP lint and test suite pass in PHP-enabled CI, and tests fail when protections are removed."
+    }
+  ],
+  "snapshot_tool_observations": {
+    "artifact": "scratch_rendered_page.html (local development snapshot; not production evidence)",
+    "page_checks_summary": {
+      "title_length": 47,
+      "meta_description_length": 147,
+      "h1_count": 1,
+      "word_count": 575,
+      "jsonld_invalid": 0,
+      "findings": [
+        "canonical points to localhost instead of the supplied public URL",
+        "7 resources use http://localhost on the supplied HTTPS base URL",
+        "4 images lack width/height attributes"
+      ]
+    },
+    "details_file": "local-render-page-checks.json",
+    "audit_data_validator": "No errors; warning that live-audit sections are omitted because live crawl and SERP evidence were unavailable."
+  },
+  "follow_up_implementation": {
+    "status": "Implemented in the current branch; not deployed or runtime-verified",
+    "changes": [
+      "Signed expiring URLs required for public booking thank-you and voucher routes",
+      "Private/no-store/noindex/no-referrer response headers and third-party script suppression for booking flows",
+      "Rate limits on booking submission, booking lookup, and chatbot endpoints",
+      "Publication-time filters on public blog detail and related-post queries",
+      "Pagination-aware robots and canonical behavior, with canonical URLs based on configured APP_URL",
+      "Unique descriptions for homepage, trek/type, blog archive/category/tag, visa, and booking pages",
+      "Customer contact details in voucher and booking email aligned to the main public contact details",
+      "Feature tests added for unsigned booking access and future-dated post visibility"
+    ],
+    "validation": "PHP lint and tests not run: PHP/Composer/vendor dependencies are unavailable."
+  },
+  "limitations": [
+    "No live crawl/fetch was performed because the supplied website host is outside this workspace's permitted outbound network hosts.",
+    "Deterministic page-level results are from a checked-in localhost snapshot, not the current production response.",
+    "The audit-data validator warning about absent keyword/PAA/assistant-visibility/fix-kit sections is expected for this source-only audit; no live or unmeasured data was fabricated.",
+    "No SEO score is asserted; health_score is N/A because response-level, performance, field, SERP, analytics, and crawl evidence is missing.",
+    "No independent verification was made of the licensing, statistics, author credentials, external verification, or Salajeet/product health claims in source.",
+    "PHP and Composer are not installed and vendor dependencies are absent; PHP lint and tests could not be run.",
+    "The tracked scratch_rendered_page.html is a local localhost render and must not be treated as a production snapshot."
+  ],
+  "action_plan": {
+    "report": "ACTION_PLAN.md",
+    "recheck_date": "2027-01-15"
+  }
+}

@@ -1,6 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Karakorum Crown Expeditions - Premium Adventure Travel in Gilgit-Baltistan')
+@section('meta_description', 'Plan guided treks, K2 expeditions, and cultural journeys in Gilgit-Baltistan with Karakorum Crown Expeditions, based in Skardu, Pakistan.')
 
 @push('styles')
     .hero-glow {
