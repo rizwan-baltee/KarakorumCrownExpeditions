@@ -3,5 +3,6 @@ Allow: /
 Disallow: /admin/
 Disallow: /booking/track
 Disallow: /*?*
+Allow: /*?page=
 
 Sitemap: https://karakorumcrownexpeditions.com/sitemap.xml

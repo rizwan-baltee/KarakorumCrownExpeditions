@@ -29,7 +29,7 @@
                     <i class="fas fa-arrow-left"></i>
                     <span>All Bookings</span>
                 </a>
-                <a href="{{ route('booking.download', $booking->id) }}" target="_blank" class="px-4 py-2.5 bg-white border border-gray-200 text-gray-700 hover:bg-gray-50 rounded-xl transition text-xs font-bold flex items-center gap-1.5">
+                <a href="{{ $downloadUrl }}" target="_blank" class="px-4 py-2.5 bg-white border border-gray-200 text-gray-700 hover:bg-gray-50 rounded-xl transition text-xs font-bold flex items-center gap-1.5">
                     <i class="fas fa-print"></i>
                     <span>Print Voucher</span>
                 </a>

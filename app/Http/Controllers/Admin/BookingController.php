@@ -7,6 +7,7 @@ use App\Models\BookTour;
 use App\Models\TrendingTrek;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Response;
+use Illuminate\Support\Facades\URL;
 
 class BookingController extends Controller
 {
@@ -70,7 +71,13 @@ class BookingController extends Controller
     public function show(BookTour $booking)
     {
         $booking->load(['trendingTrek.type', 'price']);
-        return view('admin.bookings.show', compact('booking'));
+        $downloadUrl = URL::temporarySignedRoute(
+            'booking.download',
+            now()->addMinutes(30),
+            ['id' => $booking->id]
+        );
+
+        return view('admin.bookings.show', compact('booking', 'downloadUrl'));
     }
 
     public function updateStatus(Request $request, BookTour $booking)

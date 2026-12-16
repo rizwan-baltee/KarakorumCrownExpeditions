@@ -10,6 +10,7 @@ use App\Mail\BookingConfirmed;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\URL;
 
 class BookingController extends Controller
 {
@@ -86,7 +87,7 @@ class BookingController extends Controller
      */
     public function track()
     {
-        return view('booking.track');
+        return $this->privateBookingView('booking.track', []);
     }
 
     /**
@@ -108,7 +109,7 @@ class BookingController extends Controller
             return back()->withInput()->with('error', 'No booking found matching that reference code and email address.');
         }
 
-        return view('booking.track-result', compact('booking'));
+        return $this->privateBookingView('booking.track-result', compact('booking'));
     }
 
     /**
@@ -209,8 +210,13 @@ class BookingController extends Controller
             Log::error('Booking email notification failed: ' . $e->getMessage());
         }
 
-        return redirect()->route('booking.thankyou', $booking->id)
-            ->with('booking_id', $booking->id);
+        $thankYouUrl = URL::temporarySignedRoute(
+            'booking.thankyou',
+            now()->addHours(48),
+            ['id' => $booking->id]
+        );
+
+        return redirect()->to($thankYouUrl);
     }
 
     /**
@@ -219,7 +225,13 @@ class BookingController extends Controller
     public function thankyou($id)
     {
         $booking = BookTour::with(['trendingTrek.type', 'price'])->findOrFail($id);
-        return view('booking.thankyou', compact('booking'));
+        $downloadUrl = URL::temporarySignedRoute(
+            'booking.download',
+            now()->addHours(48),
+            ['id' => $booking->id]
+        );
+
+        return $this->privateBookingView('booking.thankyou', compact('booking', 'downloadUrl'));
     }
 
     /**
@@ -228,6 +240,19 @@ class BookingController extends Controller
     public function download($id)
     {
         $booking = BookTour::with(['trendingTrek.type', 'price'])->findOrFail($id);
-        return view('booking.download', compact('booking'));
+
+        return $this->privateBookingView('booking.download', compact('booking'));
+    }
+
+    /**
+     * Keep booking details out of shared caches, search indexes and referrer headers.
+     */
+    private function privateBookingView(string $view, array $data)
+    {
+        return response()->view($view, $data + ['privateBookingPage' => true])
+            ->header('Cache-Control', 'private, no-store, max-age=0')
+            ->header('Pragma', 'no-cache')
+            ->header('X-Robots-Tag', 'noindex, nofollow, noarchive')
+            ->header('Referrer-Policy', 'no-referrer');
     }
 }

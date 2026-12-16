@@ -37,6 +37,8 @@ class BlogController extends Controller
         $post = BlogPost::with(['category', 'author', 'tags'])
                         ->where('slug', $slug)
                         ->where('status', 'published')
+                        ->whereNotNull('published_at')
+                        ->where('published_at', '<=', now())
                         ->firstOrFail();
 
         // Increment views
@@ -45,6 +47,8 @@ class BlogController extends Controller
         $relatedPosts = BlogPost::where('category_id', $post->category_id)
                                 ->where('id', '!=', $post->id)
                                 ->where('status', 'published')
+                                ->whereNotNull('published_at')
+                                ->where('published_at', '<=', now())
                                 ->latest('published_at')
                                 ->take(3)
                                 ->get();

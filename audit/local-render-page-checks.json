@@ -1,0 +1,137 @@
+{
+  "url": "https://karakorumcrownexpeditions.com/trek/k2-base-camp-trek",
+  "source": "file",
+  "status_code": null,
+  "headers_available": false,
+  "facts": {
+    "title": "K2 Base Camp Trek - Karakorum Crown Expeditions",
+    "title_length": 47,
+    "title_count": 1,
+    "meta_description": "Licensed tour operator in Skardu, Pakistan offering guided K2 Base Camp, Gondogoro La, Snow Lake, and cultural expeditions across Gilgit-Baltistan.",
+    "meta_description_length": 147,
+    "h1": [
+      "K2 Base Camp Trek"
+    ],
+    "h1_count": 1,
+    "heading_level_skips": 0,
+    "template_heading_level_skips": 0,
+    "canonical": "http://localhost/trek/k2-base-camp-trek",
+    "canonical_status": "other",
+    "canonical_note": null,
+    "meta_robots": null,
+    "x_robots_tag": null,
+    "x_robots_other_agents": [],
+    "hreflang_count": 0,
+    "lang": "en",
+    "has_doctype": true,
+    "meta_charset": "utf-8",
+    "header_charset": null,
+    "has_viewport": true,
+    "images": {
+      "total": 4,
+      "content_total": 3,
+      "control_total": 1,
+      "decorative_total": 0,
+      "missing_alt": 0,
+      "control_missing_alt": 0,
+      "decorative_missing_alt": 0,
+      "empty_alt": 0,
+      "missing_dimensions": 4,
+      "first_image_lazy": false
+    },
+    "links": {
+      "total": 60,
+      "without_text": 0,
+      "generic_anchor": 0,
+      "http_on_https": 34
+    },
+    "mixed_content": 7,
+    "url": {
+      "length": 60,
+      "query_params": []
+    },
+    "html_bytes": 109942,
+    "dom": {
+      "nodes": 673,
+      "max_depth": 13,
+      "max_children": 30,
+      "widest_element": "head"
+    },
+    "open_graph": {
+      "og:type": "website",
+      "og:url": "http://localhost/trek/k2-base-camp-trek",
+      "og:title": "K2 Base Camp Trek - Karakorum Crown Expeditions",
+      "og:description": "Licensed tour operator in Skardu, Pakistan offering guided K2 Base Camp, Gondogoro La, Snow Lake, and cultural expeditions across Gilgit-Baltistan.",
+      "og:image": "http://localhost/assets/Front-banner-k2.webp",
+      "og:site_name": "Karakorum Crown Expeditions"
+    },
+    "jsonld_blocks": 1,
+    "jsonld_invalid": 0,
+    "word_count": 575,
+    "words_measured": true,
+    "title_relevance": 0.83,
+    "description_relevance": 0.62
+  },
+  "findings": [
+    {
+      "id": "canonical-points-elsewhere",
+      "severity": "High",
+      "message": "The canonical names a different URL, so this page asks search engines to index that URL instead. Confirm this is intended.",
+      "evidence": "canonical http://localhost/trek/k2-base-camp-trek vs page https://karakorumcrownexpeditions.com/trek/k2-base-camp-trek (a trailing slash difference alone is tolerated)"
+    },
+    {
+      "id": "mixed-content",
+      "severity": "High",
+      "message": "This HTTPS page loads resources over plain HTTP. Browsers block or warn about these.",
+      "evidence": "7 resource(s): http://localhost/build/assets/app-CIomGrQN.js, http://localhost/assets/karakorum-logo.png, http://localhost/assets/Front-banner-k2.webp, http://localhost/assets/K2-&-Concordia.webp,...",
+      "count": 7
+    },
+    {
+      "id": "images-missing-dimensions",
+      "severity": "Medium",
+      "message": "Some images have no width and height attributes, which lets the layout shift while they load.",
+      "evidence": "4 of 4 images: http://localhost/assets/karakorum-logo.png, http://localhost/assets/Front-banner-k2.webp, http://localhost/assets/K2-&-Concordia.webp, http://localhost/assets/karakorum-logo.png",
+      "count": 4
+    },
+    {
+      "id": "links-to-http",
+      "severity": "Low",
+      "message": "This HTTPS page links to plain http:// addresses.",
+      "evidence": "34 link(s): http://localhost/type/trekking, http://localhost/type/trekking, http://localhost/trek/k2-base-camp-trek, http://localhost/type/trending-treks, http://localhost/type/trending-treks (+29...",
+      "count": 34
+    }
+  ],
+  "not_checked": [
+    {
+      "id": "noindex-header",
+      "reason": "no response headers were supplied"
+    },
+    {
+      "id": "charset-mismatch",
+      "reason": "no response headers were supplied"
+    }
+  ],
+  "thresholds": {
+    "title_min_chars": 30,
+    "title_max_chars": 60,
+    "meta_description_min_chars": 120,
+    "meta_description_max_chars": 160,
+    "url_max_chars": 100,
+    "html_max_bytes": 2000000,
+    "thin_content_min_words": 200,
+    "dom_max_depth": 32,
+    "dom_max_children": 60,
+    "title_relevance_min": 0.3,
+    "description_relevance_min": 0.2,
+    "relevance_min_words": 50,
+    "evidence_max_chars": 200
+  },
+  "summary": {
+    "Critical": 0,
+    "High": 2,
+    "Medium": 1,
+    "Low": 1,
+    "total": 4,
+    "checks_run": 47
+  }
+}
