@@ -5,8 +5,7 @@
 @if(count(request()->query()) > 0)
     @section('meta_robots', 'noindex, follow')
 @endif
-
-@push('styles')
+push('styles')
     .step-active {
         background: #16a34a;
         color: #ffffff;
