@@ -1,7 +1,13 @@
 @extends('layouts.app')
 
 @section('title', $trek->title . ' - Karakorum Crown Expeditions')
-@section('meta_description', Str::limit(strip_tags($trek->overview ?: ($trek->description ?: 'Plan a guided ' . $trek->title . ' trip in ' . $trek->location . ' with Karakorum Crown Expeditions.')), 155))
+@section('meta_description', Str::limit(strip_tags($trek->description ?: ($trek->overview ?: 'Plan a guided ' . $trek->title . ' trip in ' . $trek->location . ' with Karakorum Crown Expeditions.')), 155, ''))
+@php
+    $featuredGallery = $trek->galleries->firstWhere('is_featured', true) ?? $trek->galleries->first();
+@endphp
+@if($featuredGallery)
+    @section('og_image', asset('storage/' . $featuredGallery->image_path))
+@endif
 
 @push('styles')
     .faq-panel[hidden], .itinerary-panel[hidden] { display: none; }

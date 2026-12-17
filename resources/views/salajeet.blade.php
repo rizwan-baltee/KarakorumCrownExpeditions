@@ -1,6 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Pure Himalayan Salajeet (Shilajit) from Skardu - Karakorum Crown Expeditions')
+@section('meta_robots', 'noindex, follow')
 @section('meta_description', '100% authentic, high-altitude gold-grade Salajeet (Shilajit) sustainably harvested from the cliff faces of Skardu and Shigar in Gilgit-Baltistan. Sun-purified in glacial water with 84+ minerals.')
 
 @section('content')
