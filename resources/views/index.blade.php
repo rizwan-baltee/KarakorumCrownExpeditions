@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Karakorum Crown Expeditions - Premium Adventure Travel in Gilgit-Baltistan')
+@section('title', 'Karakorum Crown Expeditions | Gilgit-Baltistan Treks')
 @section('meta_description', 'Plan guided treks, K2 expeditions, and cultural journeys in Gilgit-Baltistan with Karakorum Crown Expeditions, based in Skardu, Pakistan.')
 
 @push('styles')
@@ -51,7 +51,7 @@
                     </h1>
 
                     <p class="mt-4 max-w-2xl text-sm sm:text-lg text-white/80 leading-relaxed font-light">
-                        Curated treks, mountaineering expeditions, and cultural journeys tailored for international travelers seeking world-class safety, native expertise, and extraordinary mountain scenery.
+                        Discover the wild, luxury side of northern Pakistan with curated treks, mountaineering expeditions, and cultural journeys tailored for international travelers seeking world-class safety, native expertise, and extraordinary mountain scenery.
                     </p>
 
                     <div class="mt-6 flex flex-wrap items-center gap-3 max-w-full relative z-20">

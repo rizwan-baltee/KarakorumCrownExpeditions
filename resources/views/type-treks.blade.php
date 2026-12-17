@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('title', $type->name . ' - Karakorum Crown Expeditions')
-@section('meta_description', Str::limit($type->description ?: 'Explore guided ' . Str::lower($type->name) . ' experiences in Gilgit-Baltistan with Karakorum Crown Expeditions.', 155))
+@section('meta_description', Str::limit(($type->description ? rtrim($type->description, '.') . '. ' : '') . 'Explore guided ' . Str::lower($type->name) . ' packages in Gilgit-Baltistan with Karakorum Crown Expeditions, Skardu.', 155))
 
 @section('content')
 <section class="relative bg-navy-950 pt-32 pb-20 overflow-hidden">

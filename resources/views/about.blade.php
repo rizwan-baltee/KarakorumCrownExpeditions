@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'About Us - Karakorum Crown Expeditions | Licensed Tour Operator in Skardu')
+@section('title', 'About Us | Karakorum Crown Expeditions, Skardu')
 @section('meta_description', 'Meet Karakorum Crown Expeditions, a DTS-licensed tour operator in Skardu (CUIN: 0343091). Founded by high-altitude guide Muhammad Jaffar, we specialize in authentic Karakoram treks.')
 
 @section('content')
