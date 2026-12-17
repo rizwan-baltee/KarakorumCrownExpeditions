@@ -9,6 +9,64 @@
     @section('og_image', asset('storage/' . $featuredGallery->image_path))
 @endif
 
+@section('schema_json')
+@php
+    $breadcrumbSchema = [
+        '@context' => 'https://schema.org',
+        '@type' => 'BreadcrumbList',
+        'itemListElement' => array_values(array_filter([
+            ['@type' => 'ListItem', 'position' => 1, 'name' => 'Home', 'item' => route('home')],
+            $trek->type ? ['@type' => 'ListItem', 'position' => 2, 'name' => $trek->type->name, 'item' => route('type.index', $trek->type->slug)] : null,
+            ['@type' => 'ListItem', 'position' => $trek->type ? 3 : 2, 'name' => $trek->title, 'item' => url()->current()],
+        ])),
+    ];
+
+    $tripSchema = [
+        '@context' => 'https://schema.org',
+        '@type' => 'TouristTrip',
+        'name' => $trek->title,
+        'description' => Str::limit(strip_tags($trek->description ?: $trek->overview), 300, ''),
+        'touristType' => $trek->type?->name ?? 'Adventure Travelers',
+        'provider' => [
+            '@type' => 'TravelAgency',
+            'name' => 'Karakorum Crown Expeditions',
+            'url' => route('home'),
+        ],
+    ];
+    if ($featuredGallery) {
+        $tripSchema['image'] = asset('storage/' . $featuredGallery->image_path);
+    }
+    if ($trek->calculated_starting_price) {
+        $tripSchema['offers'] = [
+            '@type' => 'Offer',
+            'price' => $trek->calculated_starting_price,
+            'priceCurrency' => 'USD',
+            'availability' => 'https://schema.org/InStock',
+            'url' => url()->current(),
+        ];
+    }
+
+    $faqItemsSchema = is_string($trek->faqs) ? json_decode($trek->faqs, true) : ($trek->faqs ?? []);
+    $faqMainEntity = [];
+    if (is_array($faqItemsSchema)) {
+        foreach ($faqItemsSchema as $f) {
+            if (!empty($f['question']) && !empty($f['answer'])) {
+                $faqMainEntity[] = [
+                    '@type' => 'Question',
+                    'name' => $f['question'],
+                    'acceptedAnswer' => ['@type' => 'Answer', 'text' => strip_tags($f['answer'])],
+                ];
+            }
+        }
+    }
+@endphp
+<script type="application/ld+json">{!! json_encode($breadcrumbSchema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
+<script type="application/ld+json">{!! json_encode($tripSchema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
+@if(!empty($faqMainEntity))
+<script type="application/ld+json">{!! json_encode(['@context' => 'https://schema.org', '@type' => 'FAQPage', 'mainEntity' => $faqMainEntity], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
+@endif
+@endsection
+
 @push('styles')
     .faq-panel[hidden], .itinerary-panel[hidden] { display: none; }
     .gallery-scroll { scroll-behavior: smooth; scrollbar-width: none; -ms-overflow-style: none; }
@@ -88,7 +146,7 @@
                             @endif
 
                             <span class="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-xs text-white/80 backdrop-blur-md">
-                                <i class="fas fa-check-circle text-brand-400 text-xs"></i> 100% Guaranteed Departures
+                                <i class="fas fa-check-circle text-brand-400 text-xs"></i> Scheduled & Custom Departures
                             </span>
                         </div>
 
@@ -368,7 +426,7 @@
                                         </div>
                                     </button>
                                     <div class="itinerary-panel px-4 sm:px-6 pb-5 sm:pb-6 pt-2 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-200/60 bg-white" {{ $index === 0 ? '' : 'hidden' }}>
-                                        <p class="leading-relaxed whitespace-pre-line break-words">{{ $dayDescription ?: 'Day activities, trekking route, and evening camp setup.' }}</p>
+                                        <p class="leading-relaxed whitespace-pre-line break-words">{{ $dayDescription ?: $dayTitle }}</p>
                                     </div>
                                 </div>
                             @endforeach
@@ -463,7 +521,7 @@
                             @foreach($trek->galleries as $gallery)
                                 <div class="group relative aspect-[4/3] rounded-2xl overflow-hidden bg-slate-100 shadow-sm min-w-0">
                                     <img src="{{ $gallery->full_image_url }}"
-                                         alt="{{ $gallery->title ?: $trek->title }}"
+                                         alt="{{ $gallery->title ?: ($trek->title . ' - Photo ' . $loop->iteration) }}"
                                          loading="lazy"
                                          class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-108">
                                     @if($gallery->title)
@@ -702,7 +760,7 @@
                         {{-- Booking Sidebar Card --}}
                         <div class="rounded-3xl border border-slate-200 bg-white p-5 sm:p-7 shadow-lg min-w-0 max-w-full">
                             <div class="border-b border-slate-100 pb-5">
-                                <p class="text-[10px] uppercase font-bold tracking-wider text-slate-400">Guaranteed Price</p>
+                                <p class="text-[10px] uppercase font-bold tracking-wider text-slate-400">Transparent Pricing</p>
                                 <div class="mt-1 flex items-baseline gap-2">
                                     <span class="font-display text-3xl sm:text-4xl font-bold text-slate-900">
                                         {{ $trek->starting_price_formatted }}
@@ -779,7 +837,7 @@
                                     </div>
                                     <div>
                                         <p class="font-bold text-white text-sm">Native Skardu Guides</p>
-                                        <p class="text-white/60">Decades of expedition experience across K2, Concordia & Deosai.</p>
+                                        <p class="text-white/60">Founded in 2020 with 20+ years of guiding experience across K2, Concordia & Deosai.</p>
                                     </div>
                                 </div>
 

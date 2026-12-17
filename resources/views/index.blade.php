@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Karakorum Crown Expeditions | Gilgit-Baltistan Treks')
+@section('title', 'K2 Base Camp Treks & Gilgit-Baltistan Tours | Karakorum Crown')
 @section('meta_description', 'Plan guided treks, K2 expeditions, and cultural journeys in Gilgit-Baltistan with Karakorum Crown Expeditions, based in Skardu, Pakistan.')
 
 @push('styles')
@@ -356,11 +356,11 @@
 
                 {{-- Destination 3 --}}
                 <div class="group relative h-96 rounded-3xl overflow-hidden shadow-md">
-                    <img src="{{ asset('assets/Nagmavalley.webp') }}" alt="Nagma Valley & Hushe" class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110">
+                    <img src="{{ asset('assets/Nagmavalley.webp') }}" alt="Nangma Valley & Hushe" class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110">
                     <div class="absolute inset-0 bg-gradient-to-t from-navy-950 via-navy-950/40 to-transparent"></div>
                     <div class="absolute bottom-6 left-6 right-6 text-white">
                         <span class="text-[10px] font-bold uppercase tracking-wider text-brand-400 bg-white/10 px-2.5 py-1 rounded-full backdrop-blur-md">Granite Spires</span>
-                        <h3 class="font-display text-2xl font-bold mt-2">Nagma Valley</h3>
+                        <h3 class="font-display text-2xl font-bold mt-2">Nangma Valley</h3>
                         <p class="text-xs text-white/75 mt-1 line-clamp-2">World-renowned granite rock climbing and pristine mountain streams.</p>
                     </div>
                 </div>

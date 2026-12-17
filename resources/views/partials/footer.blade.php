@@ -109,13 +109,13 @@
                 </div>
                 <div class="w-px h-8 bg-white/10 hidden md:block"></div>
                 <div class="text-center">
-                    <div class="text-white font-bold text-sm tracking-wider">NADRA</div>
-                    <p class="text-white/30 text-[10px] uppercase tracking-wider mt-0.5">Verified Operator</p>
+                    <div class="text-white font-bold text-sm tracking-wider">DTS</div>
+                    <p class="text-white/30 text-[10px] uppercase tracking-wider mt-0.5">Tourism Dept. GB</p>
                 </div>
                 <div class="w-px h-8 bg-white/10 hidden md:block"></div>
                 <div class="text-center">
-                    <div class="text-white font-bold text-sm tracking-wider">100%</div>
-                    <p class="text-white/30 text-[10px] uppercase tracking-wider mt-0.5">Safety Record</p>
+                    <div class="text-white font-bold text-sm tracking-wider">SECP</div>
+                    <p class="text-white/30 text-[10px] uppercase tracking-wider mt-0.5">Registered Company</p>
                 </div>
             </div>
         </div>

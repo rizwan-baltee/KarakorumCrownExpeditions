@@ -4,6 +4,40 @@
 @section('meta_description', $post->meta_description ?: Str::limit(strip_tags($post->content), 160))
 @section('og_image', $post->featured_image_url)
 
+@section('schema_json')
+@php
+    $articleSchema = [
+        '@context' => 'https://schema.org',
+        '@type' => 'Article',
+        'headline' => $post->title,
+        'description' => $post->meta_description ?: Str::limit(strip_tags($post->content), 160, ''),
+        'image' => $post->featured_image_url,
+        'datePublished' => ($post->published_at ?? $post->created_at)?->toIso8601String(),
+        'dateModified' => $post->updated_at?->toIso8601String(),
+        'author' => [
+            '@type' => 'Person',
+            'name' => $post->author?->name ?: 'Muhammad Jaffar',
+        ],
+        'publisher' => [
+            '@type' => 'Organization',
+            'name' => 'Karakorum Crown Expeditions',
+            'logo' => ['@type' => 'ImageObject', 'url' => asset('assets/karakorum-logo.png')],
+        ],
+    ];
+    $blogBreadcrumb = [
+        '@context' => 'https://schema.org',
+        '@type' => 'BreadcrumbList',
+        'itemListElement' => [
+            ['@type' => 'ListItem', 'position' => 1, 'name' => 'Home', 'item' => route('home')],
+            ['@type' => 'ListItem', 'position' => 2, 'name' => 'Blog', 'item' => route('blog.index')],
+            ['@type' => 'ListItem', 'position' => 3, 'name' => $post->title, 'item' => url()->current()],
+        ],
+    ];
+@endphp
+<script type="application/ld+json">{!! json_encode($articleSchema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
+<script type="application/ld+json">{!! json_encode($blogBreadcrumb, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
+@endsection
+
 @push('styles')
 <style>
     /* Premium Editorial Typography for Article Content */

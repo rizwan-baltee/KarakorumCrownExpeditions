@@ -82,3 +82,4 @@
 {!! $schemaJson !!}
 </script>
 @endif
+@yield('schema_json')

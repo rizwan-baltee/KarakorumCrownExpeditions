@@ -86,9 +86,9 @@
                         <div class="dropdown-menu absolute top-full z-50 left-0 bg-white shadow-2xl rounded-xl mt-0 py-4 w-72 border border-gray-100">
                             <div class="px-5">
                                 <a href="{{ route('type.index', $navType->slug) }}" class="bg-brand-50 px-3 py-2 rounded-lg mb-3 block hover:bg-brand-100 transition-colors">
-                                    <h4 class="font-bold text-brand-700 text-xs uppercase tracking-wider">
+                                    <p class="font-bold text-brand-700 text-xs uppercase tracking-wider">
                                         <i class="{{ $navType->icon ?? 'fas fa-compass' }} mr-1"></i> All {{ $navType->name }}
-                                    </h4>
+                                    </p>
                                 </a>
                                 @if($navType->trendingTreks->count())
                                 <ul class="space-y-1 pl-1">

@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', (isset($category) ? $category->name . ' - ' : (isset($tag) ? 'Tag: ' . $tag->name . ' - ' : 'Blog - ')) . 'Karakorum Crown Expeditions')
+@section('title', (isset($category) ? $category->name . ' - ' : (isset($tag) ? 'Tag: ' . $tag->name . ' - ' : 'Gilgit-Baltistan Travel Guides & Trekking Tips - ')) . 'Karakorum Crown Expeditions')
 @php
     $blogMetaDescription = isset($category)
         ? Str::limit($category->description ?: 'Travel guides and stories about ' . $category->name . ' in Gilgit-Baltistan.', 155)

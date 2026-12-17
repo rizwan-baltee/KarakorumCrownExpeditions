@@ -1,7 +1,21 @@
 @extends('layouts.app')
 
-@section('title', $type->name . ' - Karakorum Crown Expeditions')
-@section('meta_description', Str::limit(($type->description ? rtrim($type->description, '.') . '. ' : '') . 'Explore guided ' . Str::lower($type->name) . ' packages in Gilgit-Baltistan with Karakorum Crown Expeditions, Skardu.', 155))
+@section('title', $type->name . ' in Gilgit-Baltistan - Karakorum Crown Expeditions')
+@section('meta_description', Str::limit(($type->description ? rtrim($type->description, '.') . '. ' : '') . 'Explore guided ' . Str::lower($type->name) . ' packages in Gilgit-Baltistan with Karakorum Crown Expeditions, Skardu.', 155, ''))
+
+@section('schema_json')
+@php
+    $typeBreadcrumb = [
+        '@context' => 'https://schema.org',
+        '@type' => 'BreadcrumbList',
+        'itemListElement' => [
+            ['@type' => 'ListItem', 'position' => 1, 'name' => 'Home', 'item' => route('home')],
+            ['@type' => 'ListItem', 'position' => 2, 'name' => $type->name, 'item' => url()->current()],
+        ],
+    ];
+@endphp
+<script type="application/ld+json">{!! json_encode($typeBreadcrumb, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
+@endsection
 
 @section('content')
 <section class="relative bg-navy-950 pt-32 pb-20 overflow-hidden">
