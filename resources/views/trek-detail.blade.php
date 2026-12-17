@@ -31,7 +31,7 @@
                    title="Chat with expert on WhatsApp">
                     <i class="fab fa-whatsapp text-lg"></i>
                 </a>
-                <a href="{{ route('booking.create', ['trek' => $trek->slug]) }}"
+                <a href="{{ route('booking.create', ['trek' => $trek->slug]) }}" rel="nofollow"
                    class="btn-primary inline-flex items-center justify-center rounded-xl px-4 py-2.5 text-xs font-bold text-white shadow-lg">
                     <i class="fas fa-calendar-check mr-1.5"></i> Book Now
                 </a>
@@ -130,7 +130,7 @@
                             </p>
 
                             <div class="mt-6 space-y-3">
-                                <a href="{{ route('booking.create', ['trek' => $trek->slug]) }}"
+                                <a href="{{ route('booking.create', ['trek' => $trek->slug]) }}" rel="nofollow"
                                    class="btn-primary flex w-full items-center justify-center gap-2 rounded-xl py-3.5 sm:py-4 text-center font-bold text-sm sm:text-base text-white shadow-lg hover:shadow-xl transition-all">
                                     <i class="fas fa-calendar-check"></i>
                                     <span>Book This Trip</span>
@@ -506,7 +506,7 @@
                                 </ul>
 
                                 <div class="space-y-2 mt-auto">
-                                    <a href="{{ route('booking.create', ['trek' => $trek->slug, 'tier' => 'standard']) }}"
+                                    <a href="{{ route('booking.create', ['trek' => $trek->slug, 'tier' => 'standard']) }}" rel="nofollow"
                                        class="block w-full py-3 px-4 rounded-xl border-2 border-slate-900 text-slate-900 text-center font-bold text-xs hover:bg-slate-900 hover:text-white transition-all">
                                         Inquire Standard Tier
                                     </a>
@@ -546,7 +546,7 @@
                                 </ul>
 
                                 <div class="space-y-2 mt-auto">
-                                    <a href="{{ route('booking.create', ['trek' => $trek->slug, 'tier' => 'premium']) }}"
+                                    <a href="{{ route('booking.create', ['trek' => $trek->slug, 'tier' => 'premium']) }}" rel="nofollow"
                                        class="btn-primary block w-full py-3 px-4 rounded-xl text-white text-center font-bold text-xs shadow-md hover:shadow-lg transition-all">
                                         Inquire Premium Tier
                                     </a>
@@ -582,7 +582,7 @@
                                 </ul>
 
                                 <div class="space-y-2 mt-auto">
-                                    <a href="{{ route('booking.create', ['trek' => $trek->slug, 'tier' => 'private']) }}"
+                                    <a href="{{ route('booking.create', ['trek' => $trek->slug, 'tier' => 'private']) }}" rel="nofollow"
                                        class="block w-full py-3 px-4 rounded-xl border-2 border-slate-900 text-slate-900 text-center font-bold text-xs hover:bg-slate-900 hover:text-white transition-all">
                                         Inquire Private Expedition
                                     </a>
@@ -642,7 +642,7 @@
                                                     @endif
                                                 </td>
                                                 <td class="px-4 sm:px-5 py-4 text-right">
-                                                    <a href="{{ route('booking.create', ['trek' => $trek->slug, 'price_id' => $departure->id, 'start_date' => $departure->start_date->format('Y-m-d')]) }}"
+                                                    <a href="{{ route('booking.create', ['trek' => $trek->slug, 'price_id' => $departure->id, 'start_date' => $departure->start_date->format('Y-m-d')]) }}" rel="nofollow"
                                                        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-semibold hover:bg-brand-600 transition-colors">
                                                         <span>Select Date</span>
                                                     </a>
@@ -732,7 +732,7 @@
 
                             {{-- Primary Action Buttons --}}
                             <div class="pt-6 space-y-3">
-                                <a href="{{ route('booking.create', ['trek' => $trek->slug]) }}"
+                                <a href="{{ route('booking.create', ['trek' => $trek->slug]) }}" rel="nofollow"
                                    class="btn-primary flex w-full items-center justify-center gap-2 rounded-xl py-3.5 sm:py-4 text-center font-bold text-sm sm:text-base text-white shadow-lg hover:shadow-xl transition-all">
                                     <i class="fas fa-calendar-check"></i>
                                     <span>Book This Trip</span>
@@ -814,7 +814,7 @@
                 Join our certified mountain guides for an unforgettable journey into Pakistan's highest peaks. Simple booking, guaranteed dates, and trusted support.
             </p>
             <div class="mt-8 flex flex-col sm:flex-row gap-4 justify-center">
-                <a href="{{ route('booking.create', ['trek' => $trek->slug]) }}"
+                <a href="{{ route('booking.create', ['trek' => $trek->slug]) }}" rel="nofollow"
                    class="btn-primary inline-flex items-center justify-center rounded-xl px-8 py-4 font-bold text-base text-white shadow-xl hover:shadow-2xl transition-all">
                     <i class="fas fa-calendar-check mr-2"></i> Book This Trip
                 </a>

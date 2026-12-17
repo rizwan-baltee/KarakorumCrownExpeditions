@@ -125,11 +125,11 @@
                 <a href="{{ $detailUrl }}"
                    class="inline-flex items-center justify-center rounded-xl px-3 py-2 text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 transition-colors"
                    title="View complete itinerary and details">
-                    Details
+                    Details <span class="sr-only">for {{ $trek->title }}</span>
                 </a>
 
                 @if($showBookButton)
-                    <a href="{{ $bookUrl }}"
+                    <a href="{{ $bookUrl }}" rel="nofollow"
                        class="inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-bold text-white bg-gradient-to-r from-brand-600 to-brand-700 hover:from-brand-700 hover:to-brand-800 shadow-sm hover:shadow transition-all"
                        title="Book this trip directly">
                         <i class="fas fa-calendar-check text-[11px]"></i>
