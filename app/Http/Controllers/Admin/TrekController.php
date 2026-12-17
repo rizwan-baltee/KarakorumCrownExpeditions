@@ -157,22 +157,29 @@ class TrekController extends Controller
     public function uploadImage(Request $request, TrendingTrek $trek)
     {
         $request->validate([
-            'image' => 'required|image|mimes:jpeg,png,jpg,webp|max:5120',
+            'images' => 'required|array|min:1',
+            'images.*' => 'image|mimes:jpeg,png,jpg,webp|max:5120',
             'title' => 'nullable|string|max:255',
             'is_featured' => 'boolean',
         ]);
 
-        if ($request->hasFile('image')) {
-            $path = $request->file('image')->store('treks', 'public');
-            
-            $gallery = $trek->galleries()->create([
-                'image_path' => $path,
-                'title' => $request->title,
-                'is_featured' => $request->has('is_featured'),
-                'sort_order' => $trek->galleries()->count(),
-            ]);
+        if ($request->hasFile('images')) {
+            $sortOrder = $trek->galleries()->count();
+            $isFeatured = $request->boolean('is_featured');
 
-            return redirect()->back()->with('success', 'Image uploaded successfully!');
+            foreach ($request->file('images') as $index => $file) {
+                $path = $file->store('treks', 'public');
+
+                $trek->galleries()->create([
+                    'image_path' => $path,
+                    'title' => $request->title,
+                    'is_featured' => $isFeatured && $index === 0,
+                    'sort_order' => $sortOrder + $index,
+                ]);
+            }
+
+            $count = count($request->file('images'));
+            return redirect()->back()->with('success', $count === 1 ? 'Image uploaded successfully!' : "{$count} images uploaded successfully!");
         }
 
         return redirect()->back()->with('error', 'Failed to upload image.');

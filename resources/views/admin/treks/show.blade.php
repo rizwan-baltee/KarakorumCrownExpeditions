@@ -90,8 +90,8 @@
                         @csrf
                         <div class="space-y-3">
                             <div>
-                                <label class="block text-sm font-medium text-gray-700 mb-1">Select Image</label>
-                                <input type="file" name="image" accept="image/*" required class="w-full">
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Select Image(s)</label>
+                                <input type="file" name="images[]" accept="image/*" multiple required class="w-full">
                             </div>
                             <div>
                                 <label class="block text-sm font-medium text-gray-700 mb-1">Title (Optional)</label>
